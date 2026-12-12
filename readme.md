@@ -1,5 +1,5 @@
 # AEGIS
-Aegis is a small project. Will be updated soon  
+Aegis is a small project. Will be updated soon
 ## Installation
 Now it is possible only to use installations using git clone, make and sudo cp ./build/aegis /usr/local/bin/aegis. As soon as this project is ready at least on 30% it will be uploaded to AUR
 ## Languages
@@ -11,3 +11,5 @@ I add contributors manually, so this list may be not finished when you read this
 - Ho1Ai
 - Dregt
 - Hanbun
+## Some information about the docs
+Most part is being written by people. But some part of the docs are generated with AI. It is used in order to remove some strange mistakes. Some people don't speak English good enough to write docs and explain everything correctly. So that's it
