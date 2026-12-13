@@ -1,0 +1,2 @@
+This directory is used for raw mode only  
+raw_mode.cpp and raw_mode.hpp contain one class with a singleton which enters raw mode, kills raw mode and clears screen (clear_screen() was placed here temporarily. While the project is being developed it is used only in some particular cases, such as clearing screen on start and on exit sometimes, tho since 2026-12-13 5:30 it was replaced with \x1b[?1049h on start and \x1b[?1049l on leave)

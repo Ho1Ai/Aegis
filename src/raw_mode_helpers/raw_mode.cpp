@@ -5,14 +5,16 @@
 void RawMode::enter_raw_mode () {
 	struct termios raw = origin;
 
-	tcgetattr(STDIN_FILENO, &raw);
-
-	raw.c_lflag &= ~(ECHO | ICANON);
+	cfmakeraw(&raw); // well, it is way easier
+	
+	write(STDOUT_FILENO, "\x1b[?1049h", 8);
 
 	tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
 	}
 	
 void RawMode::kill_raw_mode () {
+	write(STDOUT_FILENO, "\x1b[?1049l", 8);
+
 	tcsetattr(STDIN_FILENO, TCSAFLUSH, &origin);
 	}
 
