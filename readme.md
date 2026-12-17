@@ -1,5 +1,5 @@
 # AEGIS
-Aegis is a small project. Will be updated soon
+Aegis is a small CLI based IDE for C programming language by enthusiast. Feel free to contribute. Read more in ./src/readme.md
 ## Installation
 Now it is possible only to use installations using git clone, make and sudo cp ./build/aegis /usr/local/bin/aegis. As soon as this project is ready at least on 30% it will be uploaded to AUR
 ## Languages
