@@ -5,6 +5,7 @@
 #include <vector> // well, I don't have enough time to rewrite vector... so I'll use that one which is in libc
 #include "../fs_read/fs_models.hpp"
 #include "../fs_read/fs_read.hpp"
+#include "../base/base_functions.hpp"
 using namespace std;
 
 void StartScreen::draw() {
@@ -14,6 +15,13 @@ void StartScreen::draw() {
 	
 	write(STDOUT_FILENO, start_screen_opt[0].c_str(), start_screen_opt[0].size());
 	write(STDOUT_FILENO, start_screen_opt[1].c_str(), start_screen_opt[1].size());
+	}
+
+void StartScreen::create_new_project() {
+	string home = get_home_path();
+
+	home = "\x1b[10;10H"+home;
+	write(STDOUT_FILENO, home.c_str(), home.size());
 	}
 
 void StartScreen::give_control() {
@@ -32,6 +40,7 @@ void StartScreen::give_control() {
 		if(c == '\t') { // just to leave the function on debug time
 			flag = false;
 			}
+		
 		}
 	}
 
