@@ -3,6 +3,8 @@
 #include <string>
 #include <stdio.h>
 #include <vector> // well, I don't have enough time to rewrite vector... so I'll use that one which is in libc
+#include "../fs_read/fs_models.hpp"
+#include "../fs_read/fs_read.hpp"
 using namespace std;
 
 void StartScreen::draw() {
@@ -17,13 +19,20 @@ void StartScreen::draw() {
 void StartScreen::give_control() {
 	write(STDOUT_FILENO, "\x1b[3;3H", 6); // yeah, firstly I forgot to move cursor to the start position, lol
 	char c;
+
+/*
+	vector<FSModelBase> test = readfs__model_base(".");
+	
+	string nstr = "\x1b[9;9H" + to_string(test.size()); 
+	write(STDOUT_FILENO, nstr.c_str(), nstr.size());
+*/ // it was just a test stuff, which was used to check if fs read even works
 	bool flag = true; // flag which is used in order to control if the page should be closed (no matter why: we are closing the application or just changing the screen)
 	while(flag) {
 		read(STDIN_FILENO, &c, 1);
 		if(c == '\t') { // just to leave the function on debug time
 			flag = false;
 			}
-		}	
+		}
 	}
 
 StartScreen start_screen_singleton;

@@ -1,5 +1,5 @@
 CC = g++
-IF = src/main.cpp src/raw_mode_helpers/raw_mode.cpp src/start_screen/start_screen.cpp
+IF = src/main.cpp src/raw_mode_helpers/raw_mode.cpp src/start_screen/start_screen.cpp src/fs_read/fs_read.cpp
 OF = build/aegis
 FLAGS = -std=c++17
 make:
