@@ -20,8 +20,23 @@ void StartScreen::draw() {
 void StartScreen::create_new_project() {
 	string home = get_home_path();
 
-	home = "\x1b[10;10H"+home;
-	write(STDOUT_FILENO, home.c_str(), home.size());
+	//home = "\x1b[10;10H"+home;
+	//write(STDOUT_FILENO, home.c_str(), home.size());
+
+	draw_header("Create a New Project");
+
+	write(STDOUT_FILENO, "\x1b[2J", 4);
+
+	home+="/aegis";
+	
+	string menu__path_opt_label = "Path: ";
+	string menu__name_opt_label = "Name: ";
+
+	string mpath = "\x1b[4;3H" + menu__path_opt_label + home;
+	string mname = "\x1b[6;3H" + menu__name_opt_label + "new_project";
+
+	write(STDOUT_FILENO, mpath.c_str(), mpath.size());
+	write(STDOUT_FILENO, mname.c_str(), mname.size());
 	}
 
 void StartScreen::give_control() {
@@ -36,11 +51,13 @@ void StartScreen::give_control() {
 */ // it was just a test stuff, which was used to check if fs read even works
 	bool flag = true; // flag which is used in order to control if the page should be closed (no matter why: we are closing the application or just changing the screen)
 	while(flag) {
-		read(STDIN_FILENO, &c, 1);
+		read(STDIN_FILENO, &c, 1); // maybe it would be better to replace this stuff with something?
 		if(c == '\t') { // just to leave the function on debug time
 			flag = false;
 			}
-		
+		if(c == 'p') {
+			create_new_project();
+			}
 		}
 	}
 
