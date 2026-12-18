@@ -11,7 +11,7 @@ std::vector<FSModelBase> readfs__model_base(std::string path) {
 	struct dirent* entry;
 
 	if(!work_dir) {
-		goto func_end; // line {to be added}
+		goto func_rfs_end; // line {to be added}
 		}
 
 	while((entry = readdir(work_dir))!=NULL) {
@@ -24,6 +24,7 @@ std::vector<FSModelBase> readfs__model_base(std::string path) {
 		if(entry->d_type == DT_DIR) nfsmodel.is_dir = true;
 		result.push_back(nfsmodel);
 		}
-func_end:
+	
+func_rfs_end:
 	return result;
 	}
