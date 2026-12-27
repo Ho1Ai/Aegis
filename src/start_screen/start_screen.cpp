@@ -53,8 +53,10 @@ void StartScreen::give_control() {
 	bool flag = true; // flag which is used in order to control if the page should be closed (no matter why: we are closing the application or just changing the screen)
 	while(flag) {
 		//read(STDIN_FILENO, &c, 1); // maybe it would be better to replace this stuff with something?
-		KBD_READER_STRUCT input = kbd_input_disassemble();
-		if(input.c == '\t') { // just to leave the function on debug time
+		//KBD_READER_STRUCT input = kbd_input_disassemble();
+		//if(input.c == '\t') { // just to leave the function on debug time
+		read(STDIN_FILENO, &c, 1);
+		if(c == '\t') {
 			flag = false;
 			}
 		}
